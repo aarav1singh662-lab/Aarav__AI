@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f5f5;font:15px Arial,sans-serif}
+header{height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #303030}
+.logo{font-size:22px;font-weight:bold}.logo span{color:#aaa}
+button{border:0;border-radius:9px;padding:11px 15px;min-height:42px;background:#eee;color:#111;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}input,textarea{background:#101010;color:#fff;border:1px solid #555;border-radius:9px;padding:13px;font-size:15px;min-width:0}
+.layout{display:flex;min-height:calc(100vh - 64px)}nav{width:205px;padding:16px;border-right:1px solid #303030}
+nav button{display:block;width:100%;text-align:left;margin:7px 0;background:transparent;color:#bbb}nav button.active,nav button:hover{background:#292929;color:#fff}
+main{flex:1;min-width:0;padding:26px}.page{display:none}.page.active{display:block}h1{font-size:29px;margin:8px 0}.muted{color:#aaa}
+.panel,.tile{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:17px;margin:14px 0}
+#chat{height:50vh;min-height:250px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.message{padding:12px 15px;border-radius:12px;max-width:90%;white-space:pre-wrap;line-height:1.5}.bot{background:#2a2a2a;align-self:flex-start}.user{background:#eee;color:#111;align-self:flex-end}
+.chatline{display:flex;gap:9px;margin-top:12px}.chatline input{flex:1;width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{background:#242424;color:#fff;border:1px solid #444;text-align:left;min-height:65px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1}
+.hidden{display:none!important}.good{color:#8fe0a4}.bad{color:#ff9a9a}
+.attendance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.student{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#242424;border-radius:9px;padding:9px}
+.student span{font-size:14px}.student select{background:#111;color:#fff;border:1px solid #555;padding:8px;border-radius:7px}
+.lesson-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.teacher,.board{min-height:280px;background:#191919;border:1px solid #444;border-radius:14px;padding:17px}
+.teacher{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}.avatar{font-size:58px;margin:12px}
+.board{background:#f6f3e8;color:#202020;font-family:Georgia,serif;white-space:pre-wrap;line-height:1.6;overflow:auto}
+.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;background:#282828;color:#fff;border:1px solid #555}
+.status{min-height:22px;color:#aaa}
+@media(max-width:700px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:7px;border-right:0;border-bottom:1px solid #333}nav button{white-space:nowrap;width:auto}.grid,.attendance,.lesson-layout{grid-template-columns:1fr}main{padding:15px}.chatline{flex-wrap:wrap}.chatline input{flex-basis:100%}}
+</style></head>
+<body>
+<header><div class="logo">AARAV <span>AI.</span></div><button onclick="showPage('chatPage')">Open AI</button></header>
+<div class="layout">
+<nav>
+<button class="active" onclick="showPage('chatPage',this)">💬 AI Chat</button>
+<button onclick="showPage('dashboard',this)">▦ Dashboard</button>
+<button onclick="showPage('projects',this)">📁 Projects</button>
+<button onclick="showPage('faq',this)">❔ FAQ</button>
+<button onclick="showPage('classPage',this)">🏫 Class 7-C</button>
+</nav>
+<main>
+<section id="chatPage" class="page active">
+<h1>Aarav AI</h1><p class="muted">Your personal AI assistant. Ask a question or choose an option.</p>
+<div class="panel"><div id="chat" aria-live="polite">
+<div class="message bot">Hello! I'm Aarav AI. 👋 What would you like to do?</div>
+<div class="message bot" id="mainMenu"><b>QUICK MENU</b><div class="grid" style="margin-top:12px">
+<button class="option" onclick="chooseOption('chat')">💬 AI Chat</button><button class="option" onclick="chooseOption('coding')">💻 Coding Help</button>
+<button class="option" onclick="chooseOption('projects')">📁 Projects</button><button class="option" onclick="chooseOption('security')">🛡️ Security</button>
+<button class="option" onclick="chooseOption('owner')">👑 Owner Control Center</button>
+</div></div></div>
+<div class="chatline"><input id="prompt" placeholder="Message Aarav AI..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send ➤</button></div><p id="chatStatus" class="status"></p></div>
+</section>
+<section id="dashboard" class="page"><h1>Dashboard</h1><div class="tile">🧠 AI Assistant — Chat with Aarav AI</div><div class="tile">📁 Projects — Your workspace</div><div class="tile">🏫 Class 7-C — Owner-controlled classroom</div></section>
+<section id="projects" class="page"><h1>My Projects</h1><div class="tile">Your project workspace. More project tools can be added later.</div></section>
+<section id="faq" class="page"><h1>Frequently Asked Questions</h1><div class="tile"><b>What is Aarav AI?</b><p class="muted">A personal AI assistant for questions, schoolwork and coding.</p></div><div class="tile"><b>Does it speak?</b><p class="muted">Voice is used only inside Class Mode.</p></div></section>
+<section id="classPage" class="page">
+<h1>Class 7-C</h1><p class="muted">Aarav AI classroom. Voice is available only in this section.</p>
+<div id="classLocked" class="panel">Checking Class Mode…</div>
+<div id="classContent" class="hidden">
+<div id="attendancePanel" class="panel"><h2>Attendance</h2><p class="muted">Mark every student Present or Absent.</p><div id="attendanceList" class="attendance"></div><p id="attendanceStatus" class="status"></p><button onclick="submitAttendance()">Save Attendance</button></div>
+<div id="lessonSetup" class="panel hidden"><h2>Today's Lesson</h2><div class="row"><input id="subject" placeholder="Subject (e.g. Science)"><input id="chapter" placeholder="Chapter name"></div><button style="margin-top:10px" onclick="chooseLesson()">Continue</button><p id="lessonStatus" class="status"></p></div>
+<div id="lessonConfirm" class="panel hidden"><p id="confirmText"></p><button onclick="confirmLesson(true)">Yes, begin lesson</button> <button onclick="confirmLesson(false)">Not yet</button></div>
+<div id="teaching" class="hidden">
+<div class="row" style="justify-content:space-between"><h2>Class is in session</h2><button id="muteBtn" onclick="toggleMute()">🔊 Mute voice</button></div>
+<div class="lesson-layout"><div class="teacher"><div class="avatar">👨‍🏫</div><h2>Aarav AI</h2><p id="teacherText">Welcome to Class 7-C!</p></div><div class="board" id="whiteboard">Your lesson notes will appear here.</div></div>
+<div class="panel"><button onclick="speakBoard()">🔊 Speak explanation</button> <button onclick="nextQuestion()">📝 Ask a 4-option MCQ</button><div id="quizArea"></div><p id="quizStatus" class="status"></p></div>
+</div></div>
+<div class="panel" id="ownerPanel"><h3>Owner Control Center</h3><p class="muted">Only the Owner can change Class Mode.</p><button onclick="ownerLogin()">Verify Owner</button><div id="ownerTools" class="hidden"><p id="ownerState"></p><button onclick="setClassMode(true)">Turn Class Mode ON</button> <button onclick="setClassMode(false)">Turn Class Mode OFF</button><button onclick="ownerLogout()">Log out</button><p id="ownerStatus" class="status"></p></div></div>
+</section>
+</main></div>
+<script>
+const messages=[];let muted=false,boardText='',currentQuiz=null;
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='classPage')checkClassMode();}
+function addMessage(t,type){const d=document.createElement('div');d.className='message '+type;d.textContent=t;const c=document.getElementById('chat');c.append(d);c.scrollTop=c.scrollHeight;}
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed');return d;}
+function chooseOption(o){if(o==='chat'){document.getElementById('prompt').focus();addMessage('AI Chat selected. Ask me anything.','bot');}if(o==='coding'){document.getElementById('prompt').value='Help me with coding: ';document.getElementById('prompt').focus();}if(o==='projects')showPage('projects');if(o==='security')addMessage('Owner access is protected by a server-side password. Never share your API key.','bot');if(o==='owner'){showPage('classPage');ownerLogin();}}
+async function sendMessage(){const i=document.getElementById('prompt'),s=document.getElementById('chatStatus'),t=i.value.trim();if(!t)return;i.value='';addMessage(t,'user');messages.push({role:'user',content:t});s.textContent='Aarav AI is thinking…';try{const d=await api('/api/chat',{method:'POST',body:JSON.stringify({messages})});if(d.action==='owner_login'){addMessage(d.reply,'bot');messages.pop();ownerLogin();return;}addMessage(d.reply||'No reply received.','bot');messages.push({role:'assistant',content:d.reply||''});s.textContent='';}catch(e){s.textContent=e.message;}}
+async function checkClassMode(){try{const d=await api('/api/classroom/status');const on=d.class_mode_on;document.getElementById('classLocked').classList.toggle('hidden',on);document.getElementById('classContent').classList.toggle('hidden',!on);if(!on)document.getElementById('classLocked').textContent='Class Mode is OFF. Only the Owner can turn it ON from the Owner Control Center.';else loadRoster();}catch(e){document.getElementById('classLocked').textContent=e.message;}}
+async function ownerLogin(){const p=prompt('Enter Owner password:');if(p===null)return;try{await api('/api/owner/login',{method:'POST',body:JSON.stringify({password:p})});document.getElementById('ownerTools').classList.remove('hidden');await refreshOwner();}catch(e){alert(e.message);}}
+async function refreshOwner(){const d=await api('/api/owner/status');document.getElementById('ownerState').textContent='Class Mode is '+(d.class_mode_on?'ON':'OFF');}
+async function setClassMode(v){try{const d=await api('/api/classroom/enable',{method:'POST',body:JSON.stringify({enabled:v})});document.getElementById('ownerStatus').textContent='Class Mode is now '+(d.class_mode_on?'ON':'OFF');await refreshOwner();checkClassMode();}catch(e){document.getElementById('ownerStatus').textContent=e.message;}}
+async function ownerLogout(){await api('/api/owner/logout',{method:'POST',body:'{}'});document.getElementById('ownerTools').classList.add('hidden');}
+async function submitAttendance(){const rows=[...document.querySelectorAll('[data-roll]')].map(x=>({roll_no:Number(x.dataset.roll),status:x.value}));try{const d=await api('/api/classroom/attendance',{method:'POST',body:JSON.stringify({attendance:rows})});document.getElementById('attendanceStatus').textContent=`Attendance saved — Present: ${d.present}, Absent: ${d.absent}, Total: ${d.total}`;document.getElementById('lessonSetup').classList.remove('hidden');}catch(e){document.getElementById('attendanceStatus').textContent=e.message;}}
+async function loadRoster(){try{const roster=await api('/api/classroom/students');drawRoster(roster.students);}catch(e){document.getElementById('attendanceList').textContent=e.message;}}
+function drawRoster(list){document.getElementById('attendanceList').innerHTML=list.map(s=>`<label class="student"><span>${s.roll_no}. ${escapeHtml(s.name)}</span><select data-roll="${s.roll_no}"><option value="present">Present</option><option value="absent">Absent</option></select></label>`).join('');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function chooseLesson(){const subject=document.getElementById('subject').value.trim(),chapter=document.getElementById('chapter').value.trim();try{const d=await api('/api/classroom/lesson',{method:'POST',body:JSON.stringify({subject,chapter})});document.getElementById('confirmText').textContent=d.message;document.getElementById('lessonConfirm').classList.remove('hidden');}catch(e){document.getElementById('lessonStatus').textContent=e.message;}}
+async function confirmLesson(yes){try{const d=await api('/api/classroom/lesson/confirm',{method:'POST',body:JSON.stringify({confirmed:yes})});document.getElementById('lessonConfirm').classList.add('hidden');if(!yes)return;boardText=d.board_text;document.getElementById('whiteboard').textContent=boardText;document.getElementById('teacherText').textContent='Welcome to Aarav AI — Your Class 7-C AI Assistant!';document.getElementById('teaching').classList.remove('hidden');speak(boardText);}catch(e){document.getElementById('lessonStatus').textContent=e.message;}}
+function speak(t){if(muted||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u);}
+function speakBoard(){speak(boardText);}
+function toggleMute(){muted=!muted;if(muted&&'speechSynthesis'in window)speechSynthesis.cancel();document.getElementById('muteBtn').textContent=muted?'🔇 Unmute voice':'🔊 Mute voice';}
+async function nextQuestion(){try{const d=await api('/api/classroom/quiz',{method:'POST',body:'{}'});currentQuiz=d;const area=document.getElementById('quizArea');area.innerHTML='<h3>'+escapeHtml(d.question)+'</h3>'+d.options.map((o,i)=>`<button class="quiz-option" onclick="answerQuestion(${i})">${'ABCD'[i]}. ${escapeHtml(o)}</button>`).join('');document.getElementById('quizStatus').textContent='Choose one answer.';speak(d.question+'. '+d.options.map((o,i)=>'Option '+('ABCD'[i])+': '+o).join('. '));}catch(e){document.getElementById('quizStatus').textContent=e.message;}}
+async function answerQuestion(i){try{const d=await api('/api/classroom/answer',{method:'POST',body:JSON.stringify({choice:i})});document.getElementById('quizStatus').textContent=d.message;document.getElementById('quizStatus').className='status '+(d.correct?'good':'bad');speak(d.message);document.getElementById('quizArea').innerHTML='';currentQuiz=null;}catch(e){document.getElementById('quizStatus').textContent=e.message;}}
+</script>
+</body></html>
